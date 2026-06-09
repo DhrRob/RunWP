@@ -1,0 +1,17 @@
+# ignore vscode files
+.vscode/sftp.json
+
+# ignore dependency directories
+/vendor/
+/node_modules/
+! sass/vendor/
+
+# ignore OS files, log files and databases
+*.log
+*.sql
+*.sqlite
+.DS_Store
+
+# ignore generated CSS files.
+*.map
+.sass-cache/

@@ -1,0 +1,31 @@
+{
+    "name": "rob/runwp",
+    "description": "Easily manage and grow your run club using RunWP.",
+    "type": "wordpress-plugin",
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.3",
+        "wp-cli/wp-cli-bundle": "^2.12",
+        "phpcompatibility/phpcompatibility-wp": "^2.1"
+    },
+    "license": "GPLv2",
+    "autoload": {
+        "psr-4": {
+            "Rob\\Runwp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Rob Migchels"
+        }
+    ],
+    "scripts": {
+		"standards:check": "./vendor/squizlabs/php_codesniffer/bin/phpcs",
+		"standards:fix": "./vendor/squizlabs/php_codesniffer/bin/phpcbf",
+		"pot": "./vendor/wp-cli/wp-cli/bin/wp  i18n make-pot . languages/runwp.pot --exclude=node_modules,vendor --allow-root"
+	},
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

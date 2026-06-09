@@ -1,0 +1,17 @@
+{
+	"name": "runwp",
+	"version": "1.0.0",
+	"author": "Rob Migchels",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=18",
+		"npm": ">=9"
+	},
+	"devDependencies": {
+		"prettier": "npm:wp-prettier@^3.0"	},
+	"scripts": {
+		"standards:check": "composer run-script standards:check",
+		"standards:fix": "composer run-script standards:fix",
+		"build:pot": "composer run-script pot"
+	}
+}

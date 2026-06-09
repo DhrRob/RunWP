@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<ruleset name="iBrains Coding Standards">
+	<description>Uses WordPress coding standards with minor changes</description>
+
+	<!-- Use WordPress PHP Compatibility and WordPress Extra Coding Standards. -->
+	<rule ref="WordPress" />
+	<rule ref="PHPCompatibilityWP" />
+
+	<rule ref="WordPress">
+		<exclude name="Generic.Commenting.DocComment.ShortNotCapital" />
+		<exclude name="Generic.Commenting.DocComment.MissingShort" />
+		<exclude name="Generic.Files.LineEndings.InvalidEOLChar" />
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" />
+		<exclude name="WordPress.Arrays.ArrayDeclarationSpacing" />
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
+	</rule>
+
+	<!-- Allow for theme specific exceptions to the file name rules based on the theme hierarchy. -->
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<property name="is_theme" value="false" />
+		</properties>
+	</rule>
+
+	<!-- Verify that the text_domain is set to the desired text-domain.
+		Multiple valid text domains can be provided as a comma-delimited list. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="runwp" />
+		</properties>
+	</rule>
+
+	<!-- Verify that everything in the global namespace is prefixed with a theme specific prefix.
+		Multiple valid prefixes can be provided as a comma-delimited list. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="runwp" />
+		</properties>
+	</rule>
+
+	<!-- The minimum supported PHP version. This should match what's listed in style.css.
+		WordPress Core currently supports PHP 8.0+. -->
+	<config name="testVersion" value="8.1-" />
+
+	<!-- The minimum supported WordPress version. This should match what's listed in style.css. -->
+	<config name="minimum_wp_version" value="6.9" />
+
+	<!-- Set the memory limit to 256M.
+		 For most standard PHP configurations, this means the memory limit will temporarily be raised.
+		 Ref: https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage#specifying-phpini-settings
+	-->
+	<ini name="memory_limit" value="256M" />
+
+	<!-- Whenever possible, cache the scan results and re-use those for unchanged files on the next
+	scan. -->
+	<arg name="cache" />
+
+	<!-- Strip the filepaths down to the relevant bit. -->
+	<file>./</file>
+	<arg name="basepath" value="./" />
+
+	<!-- Check up to 20 files simultaneously. -->
+	<arg name="parallel" value="20" />
+
+	<!-- Only sniff PHP files. -->
+	<arg name="extensions" value="php" />
+
+	<!-- Don't sniff the following directories or file types. -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+</ruleset>
